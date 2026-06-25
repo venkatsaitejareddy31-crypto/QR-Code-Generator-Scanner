@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR Code Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: solid black;
+        }
+
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background: pink;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        #imgBox {
+            margin-top: 20px;
+        }
+
+        #qrImage {
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>QR Code Generator</h1>
+
+    <input type="text" id="qrText" placeholder="Enter Text or URL">
+
+    <button onclick="generateQR()">Generate QR</button>
+
+    <div id="imgBox">
+        <img id="qrImage" alt="Your QR Code will appear here">
+    </div>
+</div>
+
+<script>
+function generateQR() {
+    let qrText = document.getElementById("qrText").value;
+    let qrImage = document.getElementById("qrImage");
+
+    if (qrText.trim() === "") {
+        alert("Please enter some text or a URL!");
+        return;
+    }
+
+    qrImage.src =
+        "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" 
+        + encodeURIComponent(qrText);
+}
+</script>
+
+</body>
+</html>
